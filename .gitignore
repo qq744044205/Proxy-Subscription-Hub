@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.env*
+.dev.vars*
+*.dpapi
+*.pem
+*.key
+*.log
+*.bak
+*.local.*
+wrangler.*
+LINK.txt
+src/dashboard.generated.js
