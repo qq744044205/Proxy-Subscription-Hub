@@ -1,4 +1,4 @@
-# DYHJ · 订阅汇聚中心
+# 多客户端代理节点订阅汇聚中心
 
 把已有节点和订阅放进同一个编辑框，保存一次，再按设备复制各自的订阅地址。上游内容变化后，客户端刷新原地址即可重新获取。转换在你自己的 Cloudflare Worker 中完成，二维码由管理页在浏览器本地生成。
 
@@ -23,7 +23,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 | TOKEN | Secret，必填 | 管理员访问、编辑和保存来源，仅自己持有 |
 | GUESTTOKEN | Secret，必填 | 客户端读取订阅，有权下载节点凭据 |
 | KV | KV Namespace 绑定 | 使用网页编辑、持久保存和故障回退时必需 |
-| SUBNAME | 文本，可选 | 管理页标题和下载文件名，默认 DYHJ |
+| SUBNAME | 文本，可选 | 管理页标题和下载文件名，默认 多客户端代理节点订阅汇聚中心 |
 | SUBUPTIME | 文本，可选 | 建议客户端刷新间隔，单位小时，默认 6，最小 1 |
 
 两把密钥不可相同。只在 Cloudflare 后台填写真实值。不要把密钥、管理页面截图、订阅二维码、含参数的日志放进 GitHub 或 Issue。
@@ -37,7 +37,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ### 3. 绑定 KV
 
-1. 在同一个账号的 **Storage & Databases → KV** 中创建命名空间，名称可以自定，例如 `dyhj-data`。
+1. 在同一个账号的 **Storage & Databases → KV** 中创建命名空间，名称可以自定，例如 `subscription-hub-data`。
 2. 回到该 Worker 的 **Bindings**，选择添加绑定，类型选择 **KV namespace**。变量名填 `KV`，下拉选择刚才的命名空间。保存并部署。参阅 [KV 绑定](https://developers.cloudflare.com/kv/concepts/kv-bindings/)。
 3. 无需手工创建键。管理页首次保存会写入 `LINK.txt`。如果部署多个实例并希望数据隔离，请分别使用不同的空间和密钥。
 

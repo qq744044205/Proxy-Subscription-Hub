@@ -7028,7 +7028,7 @@ function editor(content, url, guest, name, nonce, esc) {
   }).join("") + "</section>").join("");
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title>
 <style>body{background:#f4f7fa;color:#162f41;font:15px/1.65 system-ui;margin:36px auto;padding:0 5%;max-width:1080px}h1{letter-spacing:-1px}h2{margin-top:38px}h3,p,small{color:#516578}textarea,article,dialog,details{background:white;border:1px solid #d7e1e9;border-radius:14px;padding:16px}textarea{width:100%;box-sizing:border-box;height:270px;white-space:pre;line-height:2}button{background:#e1f2ef;color:#00695e;border:0;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer}form button{padding:12px 22px;margin:10px 8px 0 0}form button:first-of-type{background:#00695e;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}article{display:flex;align-items:center;gap:7px;flex-wrap:wrap}small{width:100%;overflow-wrap:anywhere}a{color:#104863;font-size:17px;font-weight:bold;margin-right:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow:auto}dialog{text-align:center}dialog::backdrop{background:#13293399}svg{max-width:75vw;height:auto}summary{cursor:pointer}</style>
-<h1>${esc(name)} \xB7 \u8BA2\u9605\u4E2D\u5FC3</h1><p>\u6BCF\u884C\u4E00\u4E2A\u8282\u70B9\u6216\u8BA2\u9605\u7F51\u5740\uFF0C\u53EF\u5728\u7F51\u5740\u540E\u52A0 #\u540D\u79F0\u3002\u5B8C\u6574 Clash YAML \u6216 sing-box JSON \u8BF7\u5355\u72EC\u7C98\u8D34\u3002</p>
+<h1>${esc(name)}</h1><p>\u6BCF\u884C\u4E00\u4E2A\u8282\u70B9\u6216\u8BA2\u9605\u7F51\u5740\uFF0C\u53EF\u5728\u7F51\u5740\u540E\u52A0 #\u540D\u79F0\u3002\u5B8C\u6574 Clash YAML \u6216 sing-box JSON \u8BF7\u5355\u72EC\u7C98\u8D34\u3002</p>
 <form method="post"><textarea name="content" spellcheck="false">${esc(content)}</textarea><button>\u4FDD\u5B58\u8BA2\u9605</button><button type="button" id="check">\u68C0\u6D4B\u4E0E\u9884\u89C8</button></form>
 <pre id="msg">\u9884\u89C8\u4E0D\u4F1A\u4FDD\u5B58\u3002\u4E0B\u65B9\u94FE\u63A5\u59CB\u7EC8\u8BFB\u53D6\u5DF2\u4FDD\u5B58\u7684\u6765\u6E90\u3002</pre><details><summary>\u8282\u70B9\u540D\u79F0\u4E0E\u534F\u8BAE</summary><pre id="names"></pre></details>
 <h2>\u8BBF\u5BA2\u8BA2\u9605</h2><p>\u70B9\u51FB\u540D\u79F0\u4E0B\u8F7D\uFF0C\u590D\u5236\u6216\u626B\u7801\u5BFC\u5165\u3002\u5730\u5740\u542B\u8BBF\u95EE\u51ED\u636E\uFF0C\u8BF7\u52FF\u8F6C\u53D1\u3002WARP \u524D\u7F6E\u548C\u843D\u5730\u7EC4\u8BF7\u4F7F\u7528 Mihomo\u3001Clash \u6216 FlClash\u3002\u5404\u5BA2\u6237\u7AEF\u5B9E\u9645\u652F\u6301\u7684\u534F\u8BAE\u53EF\u80FD\u4E0D\u540C\u3002</p>
@@ -7302,14 +7302,14 @@ function response(body, status = 200, headers = {}) {
 async function notify(env, request, event) {
   if (!env.TGTOKEN || !env.TGID) return;
   try {
-    await fetch(`https://api.telegram.org/bot${env.TGTOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TGID, text: `${env.SUBNAME || "DYHJ"} ${event}
+    await fetch(`https://api.telegram.org/bot${env.TGTOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TGID, text: `${env.SUBNAME || "\u591A\u5BA2\u6237\u7AEF\u4EE3\u7406\u8282\u70B9\u8BA2\u9605\u6C47\u805A\u4E2D\u5FC3"} ${event}
 IP: ${request.headers.get("CF-Connecting-IP") || "unknown"}` }), signal: AbortSignal.timeout(5e3) });
   } catch {
   }
 }
 var worker_default = {
   async fetch(request, env = {}, ctx) {
-    const url = new URL(request.url), token = String(env.TOKEN || ""), name = env.SUBNAME || "DYHJ";
+    const url = new URL(request.url), token = String(env.TOKEN || ""), name = env.SUBNAME || "\u591A\u5BA2\u6237\u7AEF\u4EE3\u7406\u8282\u70B9\u8BA2\u9605\u6C47\u805A\u4E2D\u5FC3";
     const guest = env.GUESTTOKEN;
     try {
       if (!token || !guest || token === guest) return response("\u8BF7\u8BBE\u7F6E\u4E0D\u540C\u7684 TOKEN \u548C GUESTTOKEN", 503);

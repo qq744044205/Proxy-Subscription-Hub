@@ -198,11 +198,11 @@ async function formProof(token, origin) {
 function response(body, status = 200, headers = {}) { return new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } }); }
 async function notify(env, request, event) {
   if (!env.TGTOKEN || !env.TGID) return;
-  try { await fetch(`https://api.telegram.org/bot${env.TGTOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: env.TGID, text: `${env.SUBNAME || 'DYHJ'} ${event}\nIP: ${request.headers.get('CF-Connecting-IP') || 'unknown'}` }), signal: AbortSignal.timeout(5000) }); } catch { /* 通知失败不阻断订阅 */ }
+  try { await fetch(`https://api.telegram.org/bot${env.TGTOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: env.TGID, text: `${env.SUBNAME || '多客户端代理节点订阅汇聚中心'} ${event}\nIP: ${request.headers.get('CF-Connecting-IP') || 'unknown'}` }), signal: AbortSignal.timeout(5000) }); } catch { /* 通知失败不阻断订阅 */ }
 }
 export default {
   async fetch(request, env = {}, ctx) {
-    const url = new URL(request.url), token = String(env.TOKEN || ''), name = env.SUBNAME || 'DYHJ';
+    const url = new URL(request.url), token = String(env.TOKEN || ''), name = env.SUBNAME || '多客户端代理节点订阅汇聚中心';
     const guest = env.GUESTTOKEN;
     try {
       if (!token || !guest || token===guest) return response('请设置不同的 TOKEN 和 GUESTTOKEN',503);
